@@ -1,3 +1,5 @@
 .vscode/
 .alpackages/
 artifacts/
+integration/secure_bc_API/integration-api.http
+integration/secure_bc_API/secret_value.txt

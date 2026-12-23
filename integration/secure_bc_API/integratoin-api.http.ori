@@ -1,0 +1,44 @@
+#Remove the extension name .ori to work
+
+@baseUrl = https://api.businesscentral.dynamics.com/v2.0
+@tenantId = <tenant-id>
+@environmentName = <sandbox-name>
+@companyId = <company-id>
+@token = <oauth-access-token>
+@customerId = <customer-system-id>
+
+### Read the writable API entity
+GET {{baseUrl}}/{{tenantId}}/{{environmentName}}/api/training/integration/v1.0/companies({{companyId}})/integrationCustomers?$select=id,number,displayName,email&$top=5
+Authorization: Bearer {{token}}
+
+### Read the snapshot query with read-only intent
+GET {{baseUrl}}/{{tenantId}}/{{environmentName}}/api/training/integration/v1.0/companies({{companyId}})/customerSnapshots?$select=id,number,displayName,lastModifiedDateTime&$top=5
+Authorization: Bearer {{token}}
+Data-Access-Intent: ReadOnly
+
+### Invoke the bound action
+POST {{baseUrl}}/{{tenantId}}/{{environmentName}}/api/training/integration/v1.0/companies({{companyId}})/integrationCustomers({{customerId}})/Microsoft.NAV.SetIntegrationEmail
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "email": "api.exercise@example.com"
+}
+
+### Invoke the bound action with invalid input
+POST {{baseUrl}}/{{tenantId}}/{{environmentName}}/api/training/integration/v1.0/companies({{companyId}})/integrationCustomers({{customerId}})/Microsoft.NAV.SetIntegrationEmail
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "email": ""
+}
+
+### Invoke the unbound action
+POST {{baseUrl}}/{{tenantId}}/{{environmentName}}/ODataV4/IntegrationOperations_GetCustomerDisplayName?company={{companyId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "customerNumber": "10000"
+}
