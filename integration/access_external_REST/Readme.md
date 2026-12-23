@@ -10,7 +10,7 @@ The sample's "orders" are JSONPlaceholder posts. Creating one is simulated by th
 | --- | --- |
 | [Fulfillment REST Client](src/FulfillmentRestClient.Codeunit.al) | Sends requests, checks responses, and parses the expected JSON. |
 | [REST Integration Test](src/RestIntegrationTest.Page.al) | Provides a Business Central page for running the sample operations. |
-| [Note.txt](Note.txt) | Additional notes about AL HTTP and JSON types. |
+| [Note.md](Note.md) | Additional notes about AL HTTP and JSON types. |
 
 These objects belong to the extension defined by the repository's [app.json](../../app.json), which specifies Business Central application version `29.0.0.0` and AL runtime `18.0`.
 
