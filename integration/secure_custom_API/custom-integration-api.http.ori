@@ -1,0 +1,82 @@
+@baseUrl = https://api.businesscentral.dynamics.com/v2.0
+@tenantId = <tenant-id>
+@environmentName = <environment-name>
+@companyId = <company-id>
+@token = <access-token>
+@brandId = <car-brand-id>
+@brandId2 = <car-brand-id2>
+@apiUrl = {{baseUrl}}/{{tenantId}}/{{environmentName}}/api/mandyk/demo/v1.0/companies({{companyId}})
+
+### Get car brands
+GET {{apiUrl}}/carBrands
+Authorization: Bearer {{token}}
+
+### Create a car brand
+POST {{apiUrl}}/carBrands
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "CARBRAND1",
+  "description": "Car Brand 1",
+  "country": "Italy"
+}
+
+### Get car models
+GET {{apiUrl}}/carModels
+Authorization: Bearer {{token}}
+
+### Create a car model without brandId
+POST {{apiUrl}}/carModels
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "MODEL1",
+  "description": "Model 1",
+  "power": 1700,
+  "fuelType": "Petrol"
+}
+
+
+### Create a car model (set brandId to the id returned by the brand API)
+POST {{apiUrl}}/carModels
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "MODEL1",
+  "description": "Model 1",
+  "brandId": "89c0d9dd-ff00-f211-b00f-7c1e52cb9a53",
+  "power": 1700,
+  "fuelType": "Petrol"
+}
+
+### Create a car brand with two models in one request
+POST {{apiUrl}}/carBrands
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "CARBRAND2",
+  "description": "Car Brand 2",
+  "country": "Germany",
+  "carModels": [
+    {
+      "name": "MODELA",
+      "description": "Model A",
+      "power": 1700,
+      "fuelType": "Electric"
+    },
+    {
+      "name": "MODELB",
+      "description": "Model B",
+      "power": 2000,
+      "fuelType": "Diesel"
+    }
+  ]
+}
+
+### Get models for a car brand using the navigation property
+GET {{apiUrl}}/carBrands({{brandId2}})/carModels
+Authorization: Bearer {{token}}
