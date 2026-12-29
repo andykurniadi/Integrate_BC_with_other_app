@@ -1,5 +1,34 @@
-$tenantId = 'df4d4a9d-2911-4a9d-86be-786bcf9e0fc9'
-$clientId = '78203de8-2e62-4824-b44d-642685ea6c6e'
+#hardcoded values for tenantId and clientId (not recommended for production use)
+#$tenantId = '<tenant-id>'
+#$clientId = '<client-id>'
+
+#tennantId and clientId are retrieved from the .vscode/settings.json file
+# Script is in <root>\integration\secure_bc_API
+$scriptDir = if ($PSScriptRoot) {
+    $PSScriptRoot
+} else {
+    # Pasted into a terminal opened at the project root
+    Join-Path (Get-Location).Path 'integration\secure_bc_API'
+}
+
+$projectRoot  = Split-Path -Parent (Split-Path -Parent $scriptDir)
+$settingsPath = Join-Path $projectRoot '.vscode\settings.json'
+
+
+if (-not (Test-Path -LiteralPath $settingsPath)) {
+    throw "settings.json not found at: $settingsPath"
+}
+
+
+$settings = Get-Content -Raw -LiteralPath $settingsPath | ConvertFrom-Json
+$shared = $settings.'rest-client.environmentVariables'.'$shared'
+
+$tenantId = $shared.aadV2TenantId
+$clientId = $shared.aadV2ClientId
+
+Write-Host "Tenant ID: $tenantId" -ForegroundColor Cyan
+Write-Host "Client ID: $clientId" -ForegroundColor Cyan
+
 Read-Host 'Copy the client secret VALUE (not Secret ID), then press Enter' | Out-Null
 $clientSecret = Get-Clipboard -Raw -ErrorAction Stop
 if ([string]::IsNullOrWhiteSpace($clientSecret) -or $clientSecret -match '[\r\n]') {

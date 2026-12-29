@@ -1,5 +1,7 @@
 # Secure Custom API
 
+Source project: [Develop custom APIs in Dynamics 365 Business Central](https://learn.microsoft.com/en-gb/dynamics365/business-central/dev-itpro/developer/devenv-develop-custom-api?ns-enrollment-type=Collection&ns-enrollment-id=8q8fztg7nnr1q)
+
 This Business Central AL sample exposes car brands and car models through custom API v1.0 endpoints. It demonstrates API pages, stable `SystemId` keys, an enum field, and a parent-child relationship that supports both standalone requests and creating models as part of a brand request.
 
 ## API Overview

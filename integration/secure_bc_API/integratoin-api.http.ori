@@ -1,7 +1,7 @@
 #Remove the extension name .ori to work
 
 @baseUrl = https://api.businesscentral.dynamics.com/v2.0
-@tenantId = <tenant-id>
+@tenantId = <tenant-id> or {{aadV2TenantId}} 
 @environmentName = <sandbox-name>
 @companyId = <company-id>
 @token = <oauth-access-token>
@@ -10,6 +10,7 @@
 ### Read the writable API entity
 GET {{baseUrl}}/{{tenantId}}/{{environmentName}}/api/training/integration/v1.0/companies({{companyId}})/integrationCustomers?$select=id,number,displayName,email&$top=5
 Authorization: Bearer {{token}}
+#Authorization: Bearer {{$aadV2Token appOnly }} -->auto generated token
 
 ### Read the snapshot query with read-only intent
 GET {{baseUrl}}/{{tenantId}}/{{environmentName}}/api/training/integration/v1.0/companies({{companyId}})/customerSnapshots?$select=id,number,displayName,lastModifiedDateTime&$top=5

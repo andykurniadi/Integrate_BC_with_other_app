@@ -1,5 +1,5 @@
 @baseUrl = https://api.businesscentral.dynamics.com/v2.0
-@tenantId = <tenant-id>
+@tenantId = <tenant-id> or {{aadV2TenantId}} 
 @environmentName = <environment-name>
 @companyId = <company-id>
 @token = <access-token>
@@ -80,3 +80,7 @@ Content-Type: application/json
 ### Get models for a car brand using the navigation property
 GET {{apiUrl}}/carBrands({{brandId2}})/carModels
 Authorization: Bearer {{token}}
+
+### Get API metadata
+GET {{baseUrl}}/{{tenantId}}/{{environmentName}}/api/mandyk/demo/v1.0/$metadata
+Authorization: Bearer {{$aadV2Token appOnly}}

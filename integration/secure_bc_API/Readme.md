@@ -32,7 +32,25 @@ See Microsoft's [service-to-service authentication guide](https://learn.microsof
 
 ## Request an access token
 
-The PowerShell script uses the tenant and client IDs configured at the top of the file. Check these values against your app registration before running it. On Windows, from the repository root:
+Configure the tenant and client IDs using one of these options:
+
+- **Workspace settings:** Add the following to the repository root's `.vscode/settings.json`, merging it with any existing settings and `$shared` variables:
+
+  ```json
+  {
+    "rest-client.environmentVariables": {
+      "$shared": {
+        "aadV2TenantId": "<tenant-id>",
+        "aadV2ClientId": "<client-id>"
+      }
+    }
+  }
+  ```
+
+  Replace the placeholders with the IDs from your app registration. The script reads this file as JSON, so it must not contain comments or trailing commas. The repository ignores `.vscode/`, but settings are stored locally in plain text.
+- **Hardcoded IDs:** Alternatively, edit `generate_token.ps1` to replace the settings-reading block and the `$tenantId` and `$clientId` assignments with literal assignments. The commented examples at the top alone do not enable this option. Do not commit environment-specific values; hardcoding is not recommended for production.
+
+Neither option stores the client secret. On Windows, from the repository root, run:
 
 ```powershell
 .\integration\secure_bc_API\generate_token.ps1
