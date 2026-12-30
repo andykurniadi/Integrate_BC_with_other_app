@@ -1,0 +1,33 @@
+# Publish page 71250 as a Page web service named SalesInvoiceCopy.
+# Use a test company; the Copy action creates a new unposted sales invoice.
+# Keep access tokens out of source control.
+@tenantId = {{aadV2TenantId}}
+@environmentName = DEV
+# URL-encode the company name, for example CRONUS%20USA%2C%20Inc.
+@companyName = My%20Company%202
+@token = <business-central-access-token>
+@serviceName = SalesInvoiceCopy
+@salesInvoiceId = 744832a5-19f9-f111-b00f-0022484cb35f
+@copiedSalesInvoiceId = 513eef03-8b03-f211-b00f-7c1e52c3373a
+@baseUrl = https://api.businesscentral.dynamics.com/v2.0/{{tenantId}}/{{environmentName}}/ODataV4
+
+### List unposted sales invoices
+GET {{baseUrl}}/{{serviceName}}?company='{{companyName}}'
+Authorization: Bearer {{$aadV2Token appOnly }}
+Accept: application/json
+### List unposted sales invoices using the Company endpoint
+GET {{baseUrl}}/Company('{{companyName}}')/{{serviceName}}
+Authorization: Bearer {{$aadV2Token appOnly }}
+Accept: application/json
+
+### Copy an unposted sales invoice
+# Set salesInvoiceId to the source invoice's Id from the list response.
+POST {{baseUrl}}/{{serviceName}}({{salesInvoiceId}})/NAV.Copy?company={{companyName}}
+Authorization: Bearer {{$aadV2Token appOnly }}
+Content-Type: application/json
+{}
+
+### Get the copied unposted sales invoice
+GET {{baseUrl}}/Company('{{companyName}}')/{{serviceName}}({{salesInvoiceId}})?company={{companyName}}
+Authorization: Bearer {{$aadV2Token appOnly }}
+Accept: application/json

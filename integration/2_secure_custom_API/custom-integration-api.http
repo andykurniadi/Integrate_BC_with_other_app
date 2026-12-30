@@ -1,0 +1,92 @@
+@baseUrl = https://api.businesscentral.dynamics.com/v2.0
+@tenantId = {{aadV2TenantId}}
+@environmentName = DEV
+@companyId = ab70f63c-19f9-f111-b00f-0022484cb35f
+@token = eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6IkVnRE9VM09jVnB4WTdRV1hLRGlHZXNkWmlnMCIsImtpZCI6IkVnRE9VM09jVnB4WTdRV1hLRGlHZXNkWmlnMCJ9.eyJhdWQiOiJodHRwczovL2FwaS5idXNpbmVzc2NlbnRyYWwuZHluYW1pY3MuY29tIiwiaXNzIjoiaHR0cHM6Ly9zdHMud2luZG93cy5uZXQvZGY0ZDRhOWQtMjkxMS00YTlkLTg2YmUtNzg2YmNmOWUwZmM5LyIsImlhdCI6MTc5ODI5MzQ1NSwibmJmIjoxNzk4MjkzNDU1LCJleHAiOjE3OTgyOTczNTUsImFpbyI6IkFUUUF5LzhmQUFBQVdTakdtK3BZN0hmNjZMemtndnFDVjN5MVVqY1pZblNsb25iUk05c0dsVDZCMk5YUnBMc1dRckgyWmlRTmdkeDYiLCJhcHBpZCI6Ijc4MjAzZGU4LTJlNjItNDgyNC1iNDRkLTY0MjY4NWVhNmM2ZSIsImFwcGlkYWNyIjoiMSIsImlkcCI6Imh0dHBzOi8vc3RzLndpbmRvd3MubmV0L2RmNGQ0YTlkLTI5MTEtNGE5ZC04NmJlLTc4NmJjZjllMGZjOS8iLCJpZHR5cCI6ImFwcCIsIm9pZCI6ImYyZjZiZGU4LTAzZmItNDk3Zi05ZWY2LTgzZmExMDBjNGIyYyIsInJoIjoiMS5BVzhCblVwTjN4RXBuVXFHdm5ocno1NFB5VDN2Ylpsc3MxTkJoZ2VtX1R3QnVKOEFBQUJ2QVEuIiwicm9sZXMiOlsiQXV0b21hdGlvbi5SZWFkV3JpdGUuQWxsIiwiQVBJLlJlYWRXcml0ZS5BbGwiXSwic3ViIjoiZjJmNmJkZTgtMDNmYi00OTdmLTllZjYtODNmYTEwMGM0YjJjIiwidGlkIjoiZGY0ZDRhOWQtMjkxMS00YTlkLTg2YmUtNzg2YmNmOWUwZmM5IiwidXRpIjoicHFZU20yT0tFMFdEeWRhOHV0R2JBUSIsInZlciI6IjEuMCIsInhtc19hY3RfZmN0IjoiMyA5IiwieG1zX2F1ZF9ndWlkIjoiOTk2ZGVmM2QtYjM2Yy00MTUzLTg2MDctYTZmZDNjMDFiODlmIiwieG1zX2Z0ZCI6ImdxT2lqOEl2LVpkVlEzRzBWWEFwNlV1MXloeDVnWUw4eU5vcnRZNDBtdkFCZFhOemIzVjBhQzFrYzIxeiIsInhtc19pZHJlbCI6IjcgMTQiLCJ4bXNfcmQiOiIwLkFXQUFuXzhLQmdnQ0VnTHZBaElVQ0FjU0VLSU9oeTVuN21aSGtYamlyT09NR2Z3U0ZBZ0pFaENpb2YyWW5JUTZRYlMwY0c0SjJHZ01FaFFJQ0JJUVBlOXRtV3l6VTBHR0I2YjlQQUc0bnhJVUNBc1NFS2lrOEtpVFU4Qk5OS0VoUDl5WmE1RSIsInhtc19zdWJfZmN0IjoiMyA5In0.qp9y2FX0v18SwfVMI0u58Fe1gkNbiFTOUTeFQWx-oBH5hMhQm4DwtMeNwM5Rru9XWQIFmh_qVvYFeYCErR5ynMGI4AjGSDYe3zFzQ3NZOBetXJ8rceDRs6_4OVKH27jjUqGfQdPu_rEuSLhxHxTYBOjUtrDR7TfbL2mOz8dKZiFVMBNiThbvK-70gKbRT75lv1uVPO_VuRjoNIhmKOOTDspgQJZ0tZ3rGc_bvpH2vguHcTE_XqhR_23vCQi5BjT_Sf3ovzVwwusjU14LYnH5R10a6_RG3YgIjY-bZpDRy5x-RSrKapZGvcGc8zp3APQT3A9Do0MDNHlXVKf69ztSHw
+@brandId = 89c0d9dd-ff00-f211-b00f-7c1e52cb9a53
+
+@brandId2 = 095b398a-3901-f211-b00f-7c1e52c3373a
+
+@apiUrl = {{baseUrl}}/{{tenantId}}/{{environmentName}}/api/mandyk/demo/v1.0/companies({{companyId}})
+
+
+
+### Get car brands
+GET {{apiUrl}}/carBrands
+Authorization: Bearer {{token}}
+
+### Create a car brand
+POST {{apiUrl}}/carBrands
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "CARBRAND1",
+  "description": "Car Brand 1",
+  "country": "Italy"
+}
+
+### Get car models
+GET {{apiUrl}}/carModels
+Authorization: Bearer {{token}}
+
+### Create a car model without brandId
+POST {{apiUrl}}/carModels
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "MODEL1",
+  "description": "Model 1",
+  "power": 1700,
+  "fuelType": "Petrol"
+}
+
+
+### Create a car model (set brandId to the id returned by the brand API)
+POST {{apiUrl}}/carModels
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "MODEL1",
+  "description": "Model 1",
+  "brandId": "89c0d9dd-ff00-f211-b00f-7c1e52cb9a53",
+  "power": 1700,
+  "fuelType": "Petrol"
+}
+
+### Create a car brand with two models in one request
+POST {{apiUrl}}/carBrands
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "CARBRAND2",
+  "description": "Car Brand 2",
+  "country": "Germany",
+  "carModels": [
+    {
+      "name": "MODELA",
+      "description": "Model A",
+      "power": 1700,
+      "fuelType": "Electric"
+    },
+    {
+      "name": "MODELB",
+      "description": "Model B",
+      "power": 2000,
+      "fuelType": "Diesel"
+    }
+  ]
+}
+
+### Get models for a car brand using the navigation property
+GET {{apiUrl}}/carBrands({{brandId2}})/carModels
+Authorization: Bearer {{token}}
+
+### Get API metadata
+GET {{baseUrl}}/{{tenantId}}/{{environmentName}}/api/mandyk/demo/v1.0/$metadata
+Authorization: Bearer {{$aadV2Token appOnly }}
+
+ 

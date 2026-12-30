@@ -1,0 +1,44 @@
+@baseUrl = https://api.businesscentral.dynamics.com/v2.0
+@tenantId = {{aadV2TenantId}}
+@environmentName = DEV
+@companyId = ab70f63c-19f9-f111-b00f-0022484cb35f
+@token = eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6InhIOURKSDNOMDg2QWdzOEpMNklRemVRaDFwOCIsImtpZCI6InhIOURKSDNOMDg2QWdzOEpMNklRemVRaDFwOCJ9.eyJhdWQiOiJodHRwczovL2FwaS5idXNpbmVzc2NlbnRyYWwuZHluYW1pY3MuY29tIiwiaXNzIjoiaHR0cHM6Ly9zdHMud2luZG93cy5uZXQvZGY0ZDRhOWQtMjkxMS00YTlkLTg2YmUtNzg2YmNmOWUwZmM5LyIsImlhdCI6MTc5NzkyODM1OCwibmJmIjoxNzk3OTI4MzU4LCJleHAiOjE3OTc5MzIyNTgsImFpbyI6IkFUUUF5LzhlQUFBQWRGMGd3N0RFaUtwWitScUlldVpLZnFBbks3SWRCLzEvQzdKMTBHVEozbko4TVU4RWJxSlRpcnBjUlNud1BGdU0iLCJhcHBpZCI6Ijc4MjAzZGU4LTJlNjItNDgyNC1iNDRkLTY0MjY4NWVhNmM2ZSIsImFwcGlkYWNyIjoiMSIsImlkcCI6Imh0dHBzOi8vc3RzLndpbmRvd3MubmV0L2RmNGQ0YTlkLTI5MTEtNGE5ZC04NmJlLTc4NmJjZjllMGZjOS8iLCJpZHR5cCI6ImFwcCIsIm9pZCI6ImYyZjZiZGU4LTAzZmItNDk3Zi05ZWY2LTgzZmExMDBjNGIyYyIsInJoIjoiMS5BVzhCblVwTjN4RXBuVXFHdm5ocno1NFB5VDN2Ylpsc3MxTkJoZ2VtX1R3QnVKOEFBQUJ2QVEuIiwicm9sZXMiOlsiQXV0b21hdGlvbi5SZWFkV3JpdGUuQWxsIiwiQVBJLlJlYWRXcml0ZS5BbGwiXSwic3ViIjoiZjJmNmJkZTgtMDNmYi00OTdmLTllZjYtODNmYTEwMGM0YjJjIiwidGlkIjoiZGY0ZDRhOWQtMjkxMS00YTlkLTg2YmUtNzg2YmNmOWUwZmM5IiwidXRpIjoiMEdsalJjTW5mRUdyZ2VQeXh5ejJBQSIsInZlciI6IjEuMCIsInhtc19hY3RfZmN0IjoiOSAzIiwieG1zX2F1ZF9ndWlkIjoiOTk2ZGVmM2QtYjM2Yy00MTUzLTg2MDctYTZmZDNjMDFiODlmIiwieG1zX2Z0ZCI6Im5Ia1JIdTJLUDZwV0tmYmlEMVdUdFU2NnVsdl9wbjFzTjZzdk9Wd2h3VzBCZFhObFlYTjBMV1J6YlhNIiwieG1zX2lkcmVsIjoiNyA2IiwieG1zX3JkIjoiMC5BV0FBbl84S0JnZ0NFZ0x2QWhJVUNBY1NFS0lPaHk1bjdtWkhrWGppck9PTUdmd1NGQWdKRWhDaW9mMlluSVE2UWJTMGNHNEoyR2dNRWhRSUNCSVFQZTl0bVd5elUwR0dCNmI5UEFHNG54SVVDQXNTRUtpazhLaVRVOEJOTktFaFA5eVphNUUiLCJ4bXNfc3ViX2ZjdCI6IjMgOSJ9.Uha20c0p3j9zUwWAggmGWHm0Q-PJ8S6VMbU0nifJDi2ZOQhFmIomkjxIDtyTp3-1_JK25HaPWhvCx9FUW0uEWOPPYgbt49UMk8cSi_hMmkZDSz6YT2hzEPai9_MftGaRsUz7xn4GoAlvy6IhD5oezBphNkEEq-MUip1uzDioXfMWI8wjIITRgKmLzbfK4L6VD7X0ag_-NG7K2HkC1Dnc2x-PURJgr049c5shMgzTDVkfDHP-fuJxvlHC6GRikuxBy1GhoYFaERuuNQtAsvGt_zrhHH_MQGsoD63bwG2gtrHBVRVhUG-KNBLyC5Y6PaIlReNfdjs88HtUlrXzuu__5w
+@customerId = 07ee5481-19f9-f111-b00f-0022484cb35f
+
+### Read the writable API entity
+GET {{baseUrl}}/{{tenantId}}/{{environmentName}}/api/mandyk/integration/v1.0/companies({{companyId}})/integrationCustomers?$select=id,number,displayName,email&$top=5
+Authorization: Bearer {{token}}
+#Authorization: Bearer {{$aadV2Token appOnly }} -->auto generated token
+
+
+### Read the snapshot query with read-only intent
+GET {{baseUrl}}/{{tenantId}}/{{environmentName}}/api/mandyk/integration/v1.0/companies({{companyId}})/customerSnapshots?$select=id,number,displayName,lastModifiedDateTime&$top=5
+Authorization: Bearer {{token}}
+Data-Access-Intent: ReadOnly
+
+### Invoke the bound action
+POST {{baseUrl}}/{{tenantId}}/{{environmentName}}/api/mandyk/integration/v1.0/companies({{companyId}})/integrationCustomers({{customerId}})/Microsoft.NAV.SetIntegrationEmail
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "email": "api.exercise@example.com"
+}
+
+### Invoke the bound action with invalid input
+POST {{baseUrl}}/{{tenantId}}/{{environmentName}}/api/mandyk/integration/v1.0/companies({{companyId}})/integrationCustomers({{customerId}})/Microsoft.NAV.SetIntegrationEmail
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "email": ""
+}
+
+### Invoke the unbound action
+POST {{baseUrl}}/{{tenantId}}/{{environmentName}}/ODataV4/IntegrationOperations_GetCustomerDisplayName?company={{companyId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "customerNumber": "10000"
+}
