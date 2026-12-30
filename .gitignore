@@ -5,3 +5,4 @@ integration/secure_bc_API/integration-api.http
 integration/secure_bc_API/secret_value.txt
 integration/secure_custom_API/custom-integration-api.http
 integration/Odata_bound/bound-integration-OData.http
+integration/Odata_unbound/Unbound-integration-Odata.http

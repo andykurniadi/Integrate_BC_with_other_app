@@ -1,0 +1,70 @@
+# Publish codeunit 71251 as a Codeunit web service named MyOperations.
+# Configure REST Client's Microsoft Entra application settings for appOnly authentication.
+# Keep access tokens and credentials out of source control.
+@tenantId = {{aadV2TenantId}}
+@environmentName = DEV
+# URL-encode the company name, for example CRONUS%20USA%2C%20Inc.
+@companyName = My%20Company%202
+@serviceName = MyOperations
+@baseUrl = https://api.businesscentral.dynamics.com/v2.0/{{tenantId}}/{{environmentName}}/ODataV4
+
+### Ping: expect 200 OK with value -42
+POST {{baseUrl}}/{{serviceName}}_Ping?company={{companyName}}
+Authorization: Bearer {{$aadV2Token appOnly }}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "input": 42
+}
+
+### Delay: expect 204 No Content after approximately 100 milliseconds
+# Use a small nonnegative delay; -1 can wait indefinitely.
+POST {{baseUrl}}/{{serviceName}}_Delay?company={{companyName}}
+Authorization: Bearer {{$aadV2Token appOnly }}
+Content-Type: application/json
+
+{
+  "delayMilliseconds": 100
+}
+
+### Confirmed string: expect 200 OK with value 12
+# inputJson is a JSON string containing an object, not a nested object.
+POST {{baseUrl}}/{{serviceName}}_GetLengthOfStringWithConfirmation?company={{companyName}}
+Authorization: Bearer {{$aadV2Token appOnly }}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "inputJson": "{\"str\":\"Hello world!\",\"confirm\":true}"
+}
+
+### Confirmation is false: expect value -1
+POST {{baseUrl}}/{{serviceName}}_GetLengthOfStringWithConfirmation?company={{companyName}}
+Authorization: Bearer {{$aadV2Token appOnly }}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "inputJson": "{\"str\":\"Hello world!\",\"confirm\":false}"
+}
+
+### Confirmation is missing: expect value -1
+POST {{baseUrl}}/{{serviceName}}_GetLengthOfStringWithConfirmation?company={{companyName}}
+Authorization: Bearer {{$aadV2Token appOnly }}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "inputJson": "{\"str\":\"Hello world!\"}"
+}
+
+### String is missing: expect value -1
+POST {{baseUrl}}/{{serviceName}}_GetLengthOfStringWithConfirmation?company={{companyName}}
+Authorization: Bearer {{$aadV2Token appOnly }}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "inputJson": "{\"confirm\":true}"
+}
